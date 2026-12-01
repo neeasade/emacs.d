@@ -961,3 +961,4 @@ e.g. (define-key (kbd (\"<C-i>\")) ...)."
 (ns/defconfig style               (shut-up-load (~e "lisp/trees/style.el")))
 (ns/defconfig terminal-clipboard  (shut-up-load (~e "lisp/trees/terminal-clipboard.el")))
 (ns/defconfig util                (shut-up-load (~e "lisp/trees/util.el")))
+(ns/defconfig reading             (shut-up-load (~e "lisp/trees/reading.el")))
