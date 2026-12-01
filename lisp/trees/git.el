@@ -28,7 +28,17 @@
   (evil-define-key nil magit-todos-section-map "j" nil)
   (evil-define-key nil magit-todos-section-map "e" nil)
 
-  (magit-todos-mode (not ns/enable-windows-p)))
+  ;; (when
+  ;;   (and
+  ;;     (not )
+  ;;     )
+  ;;   )
+
+  (magit-todos-mode (not ns/enable-windows-p))
+
+  ;; big
+  (magit-todos-mode -1)
+  )
 
 (defun! ns/restore-magit-layout ()
   (when ns/magit-before-display-layout

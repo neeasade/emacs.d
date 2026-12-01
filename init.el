@@ -135,6 +135,7 @@
       (when (f-exists-p (~ "extend.el"))
         (load (~ "extend.el")))
 
+      ;; idk about this, maybe biting us sometimes
       (named-timer-idle-run :garbage-collect 2 t 'garbage-collect)
 
       (->> recentf-list

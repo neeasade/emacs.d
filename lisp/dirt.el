@@ -423,9 +423,13 @@ NOTE: doesn't handle chars, because chars are ints (they get turned into numbers
   (named-timer-idle-run :persist-save (* 60 5) t 'persist--save-all))
 
 (defun ns/face (faces &rest kvs)
-  (--map (if (facep it) (apply 'set-face-attribute it nil kvs)
-           (message (ns/str "ns/face: face not found! " it)))
-    (-list faces)))
+  (llet [new-kvs (->> kvs
+                   (-partition 2)
+                   ;; nil -> 'unspecified
+                   (-mapcat (-lambda ((k v)) (list k (or v 'unspecified)))))]
+    (--map (if (facep it) (apply 'set-face-attribute it nil new-kvs)
+             (message (ns/str "ns/face: face not found! " it)))
+      (-list faces))))
 
 (ns/use alert
   (setq alert-default-style 'libnotify)
@@ -493,9 +497,9 @@ NOTE: doesn't handle chars, because chars are ints (they get turned into numbers
       (message (s-truncate 200 (ns/str "copied: " (s-replace "%" "%%" string)))))
     (message "copy: nothing to copy!")))
 
-;; to consider: if the file doesn't exist, just return empty list?
 (defmacro ns/sqlite (sqlite-file query &rest args)
   "Open sqlite file and run QUERY with `sqlite-select, return result"
+  ;; to consider: if the file doesn't exist, just return empty list?
   `(llet [f ,sqlite-file
            _ (when-not (f-exists? f)
                (error (ns/str "ns/sqlite: not found! " f)))

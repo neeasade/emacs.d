@@ -84,7 +84,6 @@
 
 ;; (ns/bind "ip" (fn!! paste-gui (insert (sh "wl-paste | dos2unix"))))
 
-
 (defun! ns/insert-from-kill-ring ()
   (->> kill-ring
     (reverse)

@@ -12,12 +12,13 @@
     (find-file
       (consult--read
         (->> files
-          (-map
+          (-keep
             (lambda (it)
-              ;; "starts with" is a cheaper check than contains
-              (if (s-starts-with? "~" it)
-                (concat home (substring it 1))
-                it))))
+              (if (s-ends-with? "epub" it)
+                nil
+                (if (s-starts-with? "~" it)
+                  (concat home (substring it 1))
+                  it)))))
 
         ;; this iteration is expensive on large collections
         ;; (-uniq (-map #'consult--fast-abbreviate-file-name files))

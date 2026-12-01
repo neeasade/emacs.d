@@ -56,6 +56,12 @@
         (when (--any (s-starts-with-p "indent" it)
                 classes)
           (insert "  "))
+        ;; (insert "  ")
+        ;; (when (--any (s-starts-with-p "indent" it)
+        ;;         classes)
+        ;;   (insert "  "))
+        ;; (when (member "indentx" classes)
+        ;;   (insert "  "))
         (shr-generic dom)
         (shr-ensure-newline))))
 
@@ -80,13 +86,21 @@
       (setq-local fill-column 60)
       (olivetti-mode 1)))
 
+  (ns/face 'shr-abbreviation :underline nil)
+
   ;; cw: borked an epub when an error was thrown in this zone
   ;; might have been from a tweak to 'nov-shr-rendering-functions
   (defun ns/epub-fix ()
     (save-excursion
-      ;; rather important for a monospace font layout
-      (replace-string-in-region " . . ." "..."
-        (point-min) (point-max))))
+      (->> '(" " ""
+              "﻿" ""
+              ".…" "…"
+              " . . ." "...")
+        (-partition 2)
+        (-map (-lambda ((one two))
+                (replace-string-in-region
+                  one two
+                  (point-min) (point-max)))))))
 
   (remove-hook 'nov-post-html-render-hook 'ns/epub-fix)
 
@@ -104,6 +118,7 @@
   (delete-other-windows)
   (split-window-sensibly)
   (other-window 1)
+  ;; todo: why nil
   (ns/goto-marker ns/saved-marker)
   (other-window 1))
 
@@ -111,6 +126,11 @@
 
 ;; this is an okay default because we are sandboxing:
 (setq agent-shell-permission-responder-function 'agent-shell-permission-allow-always)
+
+(comment
+  ;; when feeling sensy
+  (setq agent-shell-permission-responder-function nil)
+  )
 
 ;; ~10x the default
 (setq kill-ring-max 1000)

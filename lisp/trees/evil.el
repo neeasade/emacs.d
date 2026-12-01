@@ -230,7 +230,8 @@ when called interactively."
   (evil-normal-state)
   (evil-visual-restore))
 
-; (ns/persist evil-markers-alist)
+;; crashing for some reason
+;; (ns/persist evil-markers-alist)
 
 ;; match qutebrowser fwd back
 (general-nmap
@@ -311,6 +312,8 @@ when called interactively."
 ;; freezes emacs
 ;; <2026-07-20 Mon 14:28>  today I was mad at something undo tree being slow yet again.
 
+
+;; <2026-11-02 Mon 10:43> coming to the conclusion undo fu is unreliable.
 (ns/use undo-fu (evil-set-undo-system 'undo-fu))
 (ns/use vundo)
 

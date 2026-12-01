@@ -20,8 +20,6 @@
 (defalias 'tarp/get 'myron-get)
 (defalias 'ns/shell-exec 'sh)
 
-
-
 ;;* macros/content
 
 (defun ns/message-blog (&rest args)

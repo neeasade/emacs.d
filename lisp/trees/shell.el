@@ -159,6 +159,10 @@
       (let ((default-directory cwd)
              ;; file-remote-p returns the tramp connection info without the path
              (process-environment (cons (format "TRAMP_INFO=%s" (file-remote-p cwd)) process-environment)))
+
+        ;; fixme: handling this remote shell: /docker:dcu-app-sim-spwr:/opt/bin/
+        ;; failure to launch!
+
         (message (ns/str "handling this remote shell: " cwd))
         ;; bug: path: if shell fails here (bad shell) it's stuck
         (save-window-excursion (shell "*spawn-shell-remote-temp*"))
@@ -259,3 +263,8 @@
   (fn (when (> (org-user-idle-seconds)
               (ns/t 5m))
         (ns/cleanup-shells))))
+
+;; <2026-11-02 Mon 15:07> it's not this causing the character drop -- confirmed
+;; but keeping it around for build/misc perf
+;     ;; Disable syntax highlighting to eliminate jit-lock overhead
+;     (setq-local font-lock-defaults '(nil t))))

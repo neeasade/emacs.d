@@ -302,7 +302,13 @@
         'face `((:foreground ,(if (ct-light-p color) 'unspecified "white"))
                  (:background ,color)))))
 
-  (ns/bind "tc" 'rainbow-mode))
+  (ns/bind "tc" 'rainbow-mode)
+
+  ;; testing
+                                        ; (ns/use colorful-mode)
+                                        ; (ns/bind "tc" 'colorful-mode)
+
+  )
 
 (defun! ns/generate-myron-cache ()
   (llet [cache (--mapcat (progn (ns/load-theme (intern (format "myron-%s" it)))

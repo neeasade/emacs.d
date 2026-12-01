@@ -770,7 +770,7 @@
   (ns/use agent-shell
     ;; (setq agent-shell-preferred-agent-config 'omp)
     (setq agent-shell-preferred-agent-config 'copilot)
-    (setq agent-shell-github-default-model-id "gpt-6.1-sol")
+    (setq agent-shell-github-default-model-id "gpt-6.2-sol")
 
     (when (which "sand")
       (setq agent-shell-command-prefix '("sand")))
