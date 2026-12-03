@@ -66,6 +66,7 @@
        graphviz
        frog-jump
 
+       reading
        llm
        whisper
        )))
