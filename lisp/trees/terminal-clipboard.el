@@ -63,8 +63,11 @@
   ;; if wslg is stuck, wl-paste just hangs forever
   (llet [result (if (and ns/enable-wsl-p
                       (not (my-frame-ssh-p)))
-                  ;; todo: only do this if it's text - keep accidentally manging images
-                  (sh "timeout 1 wl-paste | dos2unix")
+                  (with-temp-buffer
+                    (let ((coding-system-for-read 'utf-8-dos))
+                      (when (eq 0 (call-process "timeout" nil '(t nil) nil
+                                    "1" "wl-paste" "--type" "text" "--no-newline"))
+                        (buffer-string))))
                   (ns/osc52-read))]
     (when-not (s-blank? result)
       result)))
