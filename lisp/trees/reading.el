@@ -41,6 +41,16 @@
      (title . nov-render-title)
      (p . ns/nov-render-p)))
 
+(defun ns/nov-terminal-margin (window-or-frame)
+  (when (and (windowp window-or-frame)
+             (not (display-graphic-p (window-frame window-or-frame))))
+    (with-current-buffer (window-buffer window-or-frame)
+      (when (and olivetti-mode (derived-mode-p 'nov-mode))
+        (set-window-margins window-or-frame 1 0)))))
+
+(with-eval-after-load 'olivetti
+  (advice-add 'olivetti-set-window :after #'ns/nov-terminal-margin))
+
 (add-hook 'nov-mode-hook
   (fn! nov-fill
     (setq-local evil-normal-state-cursor (list (myron-get :background) 'hbar))
@@ -53,7 +63,9 @@
     (setq-local fill-column 60)
     (olivetti-mode 1)))
 
-(ns/face 'shr-abbreviation :underline nil)
+(ns/face 'shr-abbreviation
+  :underline nil
+  :inherit nil)
 
 ;; cw: borked an epub when an error was thrown in this zone
 ;; might have been from a tweak to 'nov-shr-rendering-functions
