@@ -61,7 +61,10 @@
     (face-remap-set-base 'header-line 'default)
 
     (setq-local fill-column 60)
-    (olivetti-mode 1)))
+    (olivetti-mode 1)
+
+    (when (fboundp 'org-present-hide-cursor)
+      (org-present-hide-cursor))))
 
 (ns/face 'shr-abbreviation
   :underline nil
