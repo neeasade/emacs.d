@@ -397,10 +397,15 @@
   (ns/file-mode "md" 'markdown-mode)
   (ns/file-mode "markdown" 'markdown-mode)
 
-  (general-define-key
-    :states '(normal)
-    :keymaps 'markdown-mode-map
-    (kbd "<TAB>") 'markdown-cycle)
+  (evil-define-key 'normal markdown-mode-map
+    (kbd "TAB")
+    (fn!! markdown-dwim-tab
+      (evil-ex-nohighlight)
+      (funcall-interactively
+        (if (markdown-on-heading-p)
+          'markdown-cycle
+          'better-jumper-jump-forward)))
+    (kbd "<tab>") 'ia/markdown-dwim-tab)
 
   (add-hook 'markdown-mode-hook 'markdown-toggle-fontify-code-blocks-natively))
 
