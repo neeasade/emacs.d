@@ -14,6 +14,8 @@
 
 (general-evil-setup t)
 
+(setq evil-want-Y-yank-to-eol t)
+
 (ns/use evil
   (setq evil-ex-visual-char-range t) ; make search/replace in visual blocks exact, rather than lines
   (evil-select-search-module 'evil-search-module 'evil-search)
