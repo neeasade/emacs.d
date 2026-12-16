@@ -132,7 +132,7 @@
 
 (defmacro llet (args &rest body)
   ;; the append is to convert [vectors] to lists
-  `(-let* ,(-partition 2 (append args nil)) ,@body))
+  `(-let* ,(-partition-all 2 (append args nil)) ,@body))
 
 (defmacro defun! (label args &rest body)
   (llet [docstring (when (stringp (first body))
