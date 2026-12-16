@@ -61,9 +61,12 @@
     (face-remap-set-base 'header-line 'default)
 
     (setq-local fill-column 60)
+    (setq-local olivetti-body-width (+ fill-column 3))
+
     (olivetti-mode 1)
 
     (when (fboundp 'org-present-hide-cursor)
+      ;; nb: this applies at the window, not buffer level
       (org-present-hide-cursor))))
 
 (ns/face 'shr-abbreviation

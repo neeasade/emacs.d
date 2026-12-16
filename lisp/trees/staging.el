@@ -1,5 +1,21 @@
 ;; -*- lexical-binding: t; -*-
 
+;; emacs is truly the best
+(ns/use embark
+  (global-set-key (kbd "C-.") #'embark-act))
+(ns/use embark-consult)
+(ns/use wgrep)
+
+(general-define-key
+  :states '(normal)
+  :keymaps 'occur-mode-map
+  "r" 'revert-buffer                    ; match dired
+  "R" 'occur-rename-buffer)             ; the old r binding
+
+;; todo: unbind gs in agent-shell buffer spell correction
+;; do we need some sort of freshness thing for removing elc files?
+;; ---> lack of conf-reading load symptom
+
 ;; defer font locking until a delay in typing:
 (setq jit-lock-defer-time 0.10)
 
@@ -8,8 +24,6 @@
 
 (comment
   (setq jit-lock-defer-time nil))
-
-(setq etcc-use-color t)
 
 ;; want: kill file buffers contained within folder
 ;; fzf project folders?
@@ -21,6 +35,7 @@
 
 (ns/use buffer-terminator
   ;; seeing if the default setup is OK
+  ;; <2026-12-10> that's a month where I haven't been bonked. nice
   (buffer-terminator-mode t))
 
 (defun ns/remove-blank-lines ()

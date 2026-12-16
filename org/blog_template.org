@@ -51,6 +51,9 @@
 
 #+MACRO:  cite (eval (ns/blog-make-cite $1 $2 $3 $4 $5 $6 $7 $8 $9))
 
+
+#+MACRO: htag @@html:<$1>$2</$1>@@
+
 # some of these are terrible, just around for legacy
 #+MACRO:  detail (eval (ns/blog-make-detail $1 $2 $3 $4 $5 $6 $7 $8 $9))
 #+MACRO:  nav-strip (eval (ns/blog-make-nav-strip $1 $2 $3 $4 $5 $6 $7 $8 $9))
@@ -115,6 +118,11 @@ p, details {
 {{subtitle}}
 #+END_CENTER
 {{/subtitle}}
+
+# there's 3 pieces of nice data here re a post
+# drafted, published, edited
+# oft I will draft 90% but leave the polish for later
+# how to say...
 
 # yes .meta-container is actually used -- todo better name
 #+BEGIN_EXPORT html

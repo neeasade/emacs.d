@@ -88,10 +88,14 @@
            (ns/find-or-open)))
 
   "bm" (fn!! surf-buffers-mode
-         (->> (ns/buffers-by-mode major-mode)
-           (-map 'buffer-name)
-           (ns/pick "buffer")
-           (ns/find-or-open)))
+         (if (eq 'shell-mode major-mode)
+           ;; preferred:
+           (ia/surf-shells-running-something)
+           ;; normal:
+           (->> (ns/buffers-by-mode major-mode)
+             (-map 'buffer-name)
+             (ns/pick "buffer")
+             (ns/find-or-open))))
 
   "br" 'revert-buffer
 

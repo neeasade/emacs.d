@@ -96,6 +96,8 @@
   (and ns/term? (send-string-to-terminal (format "\e]11;%s\a" (myron-get :background)))))
 
 (defun! ns/style-terminal ()
+  (setq etcc-use-color t)
+
   (ns/use evil-terminal-cursor-changer
     (defun etcc--in-xterm? ()
       (or (string= (getenv "TERM") "xterm-kitty")
