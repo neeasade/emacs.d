@@ -2,7 +2,10 @@
 
 (ns/use nov)
 
-(evil-define-key 'normal nov-mode-map "i" nil) ; annoying
+;; annoying
+(evil-define-key 'normal nov-mode-map "i" nil)
+(evil-define-key 'normal nov-mode-map "t" nil)
+(evil-define-key 'normal nov-mode-map "u" 'nov-goto-toc)
 
 (ns/file-mode "epub" 'nov-mode)
 

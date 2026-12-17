@@ -6,6 +6,17 @@
   (--filter (-contains-p modes (buffer-local-value 'major-mode it))
     (buffer-list)))
 
+(defun ns/surf-buffers (candidates)
+  "Preview and select from CANDIDATES, an alist of labels and buffer names."
+  (when candidates
+    (when-let* ((name (consult--read candidates
+                        :prompt "Buffer: "
+                        :sort nil
+                        :require-match t
+                        :lookup #'consult--lookup-cdr
+                        :state (consult--buffer-preview))))
+      (ns/switch-to-buffer-or-window name))))
+
 (defun! ns/kill-other-buffers ()
   "Kill all other buffers."
   (->> (buffer-list)
@@ -66,7 +77,6 @@
            ;; nb: do not do find-or-open here
            (switch-to-buffer)))
 
-  ;; idea: find shell buffers running something - might also be nice to show pname
   "bM" (fn!! surf-shells-running-something
          (-some->> (ns/buffers-by-mode 'shell-mode)
            (-keep
@@ -76,16 +86,11 @@
                          ;; -P works on macos and linux
                          children (sh (format "pgrep -P %s" pid))]
                    (when (not (s-blank? children))
-                     (ns/str (buffer-name b)
-                       "\t"
-                       (first (s-lines children))
-                       "\t"
-                       ;; cf https://superuser.com/a/632987
-                       (sh "ps" "-p" (-last-item (s-lines children)) "-o" "comm=")))))))
-           (ns/pick "buffer")
-           (s-split "\t")
-           (first)
-           (ns/find-or-open)))
+                     (cons (format "%s\t%s\t%s" (buffer-name b)
+                             (first (s-lines children))
+                             (sh "ps" "-p" (-last-item (s-lines children)) "-o" "comm="))
+                       (buffer-name b)))))))
+           (ns/surf-buffers)))
 
   "bm" (fn!! surf-buffers-mode
          (if (eq 'shell-mode major-mode)
@@ -93,9 +98,8 @@
            (ia/surf-shells-running-something)
            ;; normal:
            (->> (ns/buffers-by-mode major-mode)
-             (-map 'buffer-name)
-             (ns/pick "buffer")
-             (ns/find-or-open))))
+             (--map (cons (buffer-name it) (buffer-name it)))
+             (ns/surf-buffers))))
 
   "br" 'revert-buffer
 
